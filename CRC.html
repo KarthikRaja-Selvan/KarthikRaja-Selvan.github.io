@@ -42,14 +42,37 @@
     /* Project Header */
 
     .project-header {
-      padding: 100px 0 50px;
+      padding: 120px 0 60px;
       background: #f7f7f7;
+      text-align: center;
     }
 
     .project-header h1 {
-      font-size: 38px;
-      font-weight: 700;
-      margin-bottom: 15px;
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0 auto 25px;
+      max-width: 1100px;
+      text-align: center;
+    }
+
+    .project-header p {
+      font-size: 17px;
+      line-height: 1.9;
+      color: #666;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .project-header h1 {
+        font-size: 34px;
+      }
+
+      .project-header p {
+        font-size: 15px;
+      }
     }
 
     .project-meta {
@@ -330,19 +353,15 @@
 
         <div class="row">
 
-          <div class="col-lg-10">
+          <div class="col-lg-12 text-center">
 
             <h1>Can Machine Learning Help Detect Colorectal Cancer Earlier?</h1>
 
-            <!--<div class="project-meta">
-
+            <div class="project-meta">
               <span><i class="bi bi-calendar"></i> March – August 2022</span>
-
               <span><i class="bi bi-folder"></i> Healthcare Analytics / Machine Learning</span>
-
               <span><i class="bi bi-building"></i> Allianz Life Insurance Malaysia</span>
-
-            </div>-->
+            </div>
 
             <p>
               What if we could use historical insurance claims data to identify clients
