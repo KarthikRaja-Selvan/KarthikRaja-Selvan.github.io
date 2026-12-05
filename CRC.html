@@ -1,0 +1,1169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Can Machine Learning Help Detect Colorectal Cancer Earlier? | Karthik Raja Selvan</title>
+  <meta name="description" content="A machine learning project using Allianz Life Insurance Malaysia claims data from 2012–2021 to identify clients at higher risk of colorectal cancer and propose an early screening programme.">
+  <meta name="keywords" content="Machine Learning, Colorectal Cancer, Healthcare Analytics, Allianz Malaysia, Logistic Regression, Data Science">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700|Raleway:300,400,500,600,700|Satisfy" rel="stylesheet">
+
+  <!-- Vendor CSS -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+
+  <!-- Laura Template CSS -->
+  <link href="assets/css/style.css" rel="stylesheet">
+
+  <style>
+
+    body {
+      font-family: "Open Sans", sans-serif;
+      color: #444;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Raleway", sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Project Header */
+
+    .project-header {
+      padding: 100px 0 50px;
+      background: #f7f7f7;
+    }
+
+    .project-header h1 {
+      font-size: 38px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .project-meta {
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .project-meta span {
+      margin-right: 20px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .project-cover {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+
+    /* Main Content */
+
+    .project-content {
+      padding: 60px 0;
+    }
+
+    .project-section {
+      margin-bottom: 65px;
+      scroll-margin-top: 100px;
+    }
+
+    .project-section h2 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #ffb727;
+      display: inline-block;
+    }
+
+    .project-section h4 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+
+    .project-section p {
+      line-height: 1.9;
+      color: #666;
+      font-size: 15px;
+    }
+
+    .project-section li {
+      color: #666;
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 8px;
+    }
+
+    /* Project Information */
+
+    .project-info {
+      background: #f8f8f8;
+      padding: 25px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+
+    .project-info h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .project-info p {
+      margin-bottom: 15px;
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* Highlight Cards */
+
+    .highlight-card {
+      background: #fff;
+      border: 1px solid #eee;
+      padding: 22px;
+      border-radius: 8px;
+      height: 100%;
+      transition: 0.3s;
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    }
+
+    .highlight-card i {
+      font-size: 30px;
+      color: #ffb727;
+      margin-bottom: 12px;
+    }
+
+    .highlight-card h4 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+
+    .highlight-card p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #666;
+      margin-bottom: 0;
+    }
+
+    /* Images and Figures */
+
+    .project-figure {
+      margin: 30px 0;
+      text-align: center;
+    }
+
+    .project-figure img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #eee;
+    }
+
+    .project-figure figcaption {
+      font-size: 13px;
+      color: #888;
+      margin-top: 12px;
+      font-style: italic;
+    }
+
+    /* Results */
+
+    .result-number {
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffb727;
+    }
+
+    .result-card {
+      background: #f8f8f8;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      height: 100%;
+      margin-bottom: 20px;
+    }
+
+    .result-card p {
+      font-size: 13px;
+      color: #777;
+      margin: 5px 0 0;
+    }
+
+    /* Resources */
+
+    .resource-link {
+      display: inline-block;
+      background: #ffb727;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 5px;
+      margin: 5px;
+      transition: 0.3s;
+    }
+
+    .resource-link:hover {
+      background: #e5a31e;
+      color: #fff;
+    }
+
+    /* Note */
+
+    .project-note {
+      background: #fff8e9;
+      border-left: 4px solid #ffb727;
+      padding: 18px 22px;
+      margin: 25px 0;
+      border-radius: 4px;
+    }
+
+    .project-note p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+
+    /* Sustainable Development Goals */
+    .sdg-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .sdg-icons a {
+      display: block;
+      width: 85px;
+      transition: transform 0.3s ease;
+    }
+
+    .sdg-icons a:hover {
+      transform: translateY(-5px);
+    }
+
+    .sdg-icons img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+
+
+    /* Back to top */
+
+    .back-to-top {
+      position: fixed;
+      right: 15px;
+      bottom: 15px;
+      background: #ffb727;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      z-index: 999;
+    }
+
+    @media (max-width: 768px) {
+      .project-header h1 {
+        font-size: 28px;
+      }
+
+      .project-section h2 {
+        font-size: 22px;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ======= Navigation ======= -->
+
+  <header id="header" class="fixed-top d-flex justify-content-center align-items-center">
+
+    <nav id="navbar" class="navbar">
+      <ul>
+        <li><a class="nav-link scrollto" href="index.html">Home</a></li>
+        <li><a class="nav-link scrollto" href="index.html#about">About</a></li>
+        <li><a class="nav-link scrollto" href="index.html#resume">Resume</a></li>
+        <li><a class="nav-link scrollto active" href="index.html#portfolio">Projects</a></li>
+        <li><a class="nav-link scrollto" href="forms/Karthik_Raja_Selvan-Business_Card.pdf" target="_blank">Contact</a></li>
+      </ul>
+
+      <i class="bi bi-list mobile-nav-toggle"></i>
+    </nav>
+
+  </header>
+
+  <main id="main">
+
+    <!-- ======= Project Header ======= -->
+
+    <section class="project-header">
+
+      <div class="container">
+
+        <div class="row">
+
+          <div class="col-lg-10">
+
+            <h1>Can Machine Learning Help Detect Colorectal Cancer Earlier?</h1>
+
+            <!--<div class="project-meta">
+
+              <span><i class="bi bi-calendar"></i> March – August 2022</span>
+
+              <span><i class="bi bi-folder"></i> Healthcare Analytics / Machine Learning</span>
+
+              <span><i class="bi bi-building"></i> Allianz Life Insurance Malaysia</span>
+
+            </div>-->
+
+            <p>
+              What if we could use historical insurance claims data to identify clients
+              who may be at a higher risk of developing colorectal cancer? This project
+              explores how machine learning can help identify potential high-risk clients
+              and support an early colorectal cancer screening programme using Allianz
+              Life Insurance Malaysia claims data from 2012 to 2021.
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- Main Project Image -->
+
+        <!--<img
+          src="assets/img/projects/colorectal-cancer-cover.jpg"
+          alt="Machine learning and colorectal cancer screening project"
+          class="project-cover">-->
+
+      </div>
+
+    </section>
+
+
+    <!-- ======= Project Content ======= -->
+
+    <section class="project-content">
+
+      <div class="container">
+
+        <div class="row">
+
+          <!-- Main Content -->
+
+          <div class="col-lg-8">
+
+            <!-- ===== Overview ===== -->
+
+            <section id="overview" class="project-section">
+
+              <h2>Project Overview</h2>
+
+              <p>
+                Colorectal cancer (CRC) is one of the major health concerns that requires
+                early detection and timely medical intervention. However, identifying
+                individuals who may be at a higher risk is not always straightforward.
+                This becomes particularly interesting when we consider the amount of
+                information already available in healthcare and insurance datasets.
+              </p>
+
+              <p>
+                During my internship at Allianz Life Insurance Malaysia, I worked on a
+                project that explored the use of machine learning to identify clients
+                who may have a higher likelihood of developing colorectal cancer.
+                The project used historical insurance claims data spanning 2012 to 2021,
+                with the aim of understanding the patterns within the data and developing
+                a predictive model that could support an early screening initiative.
+              </p>
+
+              <p>
+                Rather than treating machine learning as just another classification
+                exercise, the idea was to connect the analytical findings with a
+                practical healthcare initiative. In other words, could we use the
+                information available in insurance claims to help identify clients
+                who might benefit from earlier screening?
+              </p>
+
+              <h4>Project Objectives</h4>
+
+              <ul>
+                <li>Analyse colorectal cancer insurance claims from 2012 to 2021.</li>
+                <li>Identify common characteristics and patterns among clients diagnosed with colorectal cancer.</li>
+                <li>Develop a suitable machine learning model and determine an appropriate decision threshold for identifying potential high-risk clients.</li>
+              </ul>
+
+              <div class="project-note">
+                <p>
+                  <strong>Important:</strong> The model was designed to identify
+                  potential high-risk clients based on historical claims patterns.
+                  It was not intended to diagnose colorectal cancer or replace
+                  professional medical assessment.
+                </p>
+              </div>
+
+            </section>
+
+
+            <!-- ===== Data Exploration ===== -->
+
+            <section id="data" class="project-section">
+
+              <h2>Understanding the Data</h2>
+
+              <p>
+                Before jumping into model development, I first explored the historical
+                claims data to understand how colorectal cancer claims had evolved over
+                the years. The analysis focused on three ICD-10 classifications:
+              </p>
+
+              <ul>
+                <li><strong>C18:</strong> Malignant neoplasm of the colon.</li>
+                <li><strong>C19:</strong> Malignant neoplasm of the rectosigmoid junction.</li>
+                <li><strong>C20:</strong> Malignant neoplasm of the rectum.</li>
+              </ul>
+
+              <p>
+                One of the first things that caught my attention was the increasing
+                number of colorectal cancer claims. By 2021, the number of claims had
+                reached 963, representing an increase of approximately 29% compared
+                with 2020.
+              </p>
+
+              <p>
+                The financial impact was also worth investigating. The total settled
+                claim amount reached RM7.40 million in 2021, an increase of 26%
+                compared with the previous year. Across the period analysed, the
+                average annual settled amount was approximately RM2.74 million.
+              </p>
+
+              <figure class="project-figure">
+
+                <img
+                  src="assets/img/crc/crc-claims-count.png"
+                  alt="Colorectal cancer claims and settled amounts from 2012 to 2021">
+                <img
+                  src="assets/img/crc/crc-claims-settled.png"
+                  alt="Colorectal cancer claims and settled amounts from 2012 to 2021">
+
+                <figcaption>
+                  Figure 1 & 2. Historical colorectal cancer claims and settled amounts
+                  from 2012 to 2021.
+                </figcaption>
+
+              </figure>
+
+              <p>
+                These figures provided a useful starting point for understanding the
+                scale of the problem. However, looking at the number of claims alone
+                would not tell us much about the characteristics of the clients
+                behind those claims. So, I continued by exploring the demographic
+                and other available client information.
+              </p>
+
+              <h4>Exploring Client Characteristics</h4>
+
+              <p>
+                I examined several variables, including ethnicity, gender, occupational
+                risk class, smoking status, city, state, other medical diagnoses,
+                socioeconomic class, age and BMI.
+              </p>
+
+              <p>
+                Some interesting patterns emerged from the analysis. Approximately
+                45% of the colorectal cancer clients were between 45 and 59 years old,
+                while around 39% were aged 60 and above. The distribution also showed
+                a higher proportion of male clients, accounting for approximately
+                60% of the cases.
+              </p>
+
+              <p>
+                When looking at BMI, around 58% of the clients were classified as
+                having normal BMI, 39% were overweight and 3% were obese. This was
+                a useful reminder that looking at a single characteristic in
+                isolation does not necessarily tell the whole story.
+              </p>
+
+              <figure class="project-figure">
+
+                <img
+                  src="assets/img/crc/crc-demographic-analysis-1.png"
+                  alt="Demographic characteristics of colorectal cancer clients">
+                  <img
+                  src="assets/img/crc/crc-demographic-analysis-2.png"
+                  alt="Demographic characteristics of colorectal cancer clients">
+
+                <figcaption>
+                  Figure 3 & 4. Demographic and client characteristics observed
+                  among colorectal cancer claims.
+                </figcaption>
+
+              </figure>
+
+            </section>
+
+
+            <!-- ===== Methodology ===== -->
+
+            <section id="methodology" class="project-section">
+
+              <h2>Building the Machine Learning Model</h2>
+
+              <p>
+                After exploring the data, the next step was to develop a machine
+                learning workflow that could distinguish between clients with
+                different levels of potential colorectal cancer risk.
+              </p>
+
+              <p>
+                One of the challenges in healthcare-related classification problems
+                is that the number of positive cases is often much smaller than the
+                number of negative cases. This creates an imbalanced dataset, where
+                a model may achieve seemingly good accuracy simply by predicting
+                the majority class most of the time.
+              </p>
+
+              <p>
+                To investigate this issue, I tested different resampling strategies
+                alongside several classification algorithms.
+              </p>
+
+              <h4>1. Comparing Resampling Strategies</h4>
+
+              <p>
+                I considered five different configurations to investigate how
+                class imbalance could affect model performance:
+              </p>
+
+              <ul>
+                <li><strong>No Resampling:</strong> Using the original class distribution.</li>
+                <li><strong>Random Under-Sampling:</strong> Reducing the number of observations in the majority class.</li>
+                <li><strong>NearMiss:</strong> Applying an under-sampling technique based on the distance between observations.</li>
+                <li><strong>Random Over-Sampling:</strong> Increasing the representation of the minority class through random sampling.</li>
+                <li><strong>SMOTE:</strong> Generating synthetic minority-class observations.</li>
+              </ul>
+
+              <p>
+                The idea was to compare how these approaches influenced the ability
+                of different models to identify potential high-risk clients.
+              </p>
+
+              <h4>2. Comparing Classification Algorithms</h4>
+
+              <p>
+                I then evaluated five classification algorithms:
+              </p>
+
+              <ul>
+                <li>Logistic Regression</li>
+                <li>Decision Tree</li>
+                <li>Random Forest</li>
+                <li>XGBoost</li>
+                <li>Gradient Boosting</li>
+              </ul>
+
+              <p>
+                Combining the five resampling configurations with the five
+                classification algorithms resulted in 25 different model
+                configurations. This allowed me to compare the models under
+                different treatments of the class imbalance rather than
+                relying on a single modelling approach.
+              </p>
+
+              <figure class="project-figure">
+
+                <img
+                  src="assets/img/crc/crc-machine-learning-workflow.png"
+                  alt="Machine learning workflow showing resampling methods and classification algorithms">
+
+                <figcaption>
+                  Figure 5. Machine learning workflow combining five resampling
+                  strategies with five classification algorithms.
+                </figcaption>
+
+              </figure>
+
+              <h4>3. Model Evaluation and Decision Threshold</h4>
+
+              <p>
+                Model evaluation was not limited to accuracy. For this project,
+                identifying potential high-risk clients was particularly important.
+                Therefore, I also considered the trade-off between the true positive
+                rate (TPR) and false positive rate (FPR), alongside the area under
+                the receiver operating characteristic curve (AUC-ROC).
+              </p>
+
+              <p>
+                Another important consideration was the decision threshold.
+                A classification model produces a probability score, but a threshold
+                is needed to convert that score into a final classification.
+                Changing this threshold affects how many clients are identified
+                as potentially high-risk.
+              </p>
+
+              <p>
+                This meant that selecting a threshold was not simply about choosing
+                the conventional value of 0.5. Instead, it was necessary to consider
+                the purpose of the screening initiative and the balance between
+                identifying potential cases and generating false positives.
+              </p>
+
+            </section>
+
+
+            <!-- ===== Results ===== -->
+
+            <section id="results" class="project-section">
+
+              <h2>Results and Discussion</h2>
+
+              <p>
+                After evaluating the different model configurations, Logistic
+                Regression without resampling was selected as the preferred model
+                for this project.
+              </p>
+
+              <p>
+                The selected configuration achieved an AUC-ROC of 0.92, with an
+                accuracy of 0.84. At the selected decision threshold of 0.0029,
+                the model achieved a true positive rate of 0.84 and a false
+                positive rate of 0.16.
+              </p>
+
+              <div class="row">
+
+                <div class="col-md-6">
+                  <div class="result-card">
+                    <div class="result-number">0.92</div>
+                    <p>AUC-ROC</p>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="result-card">
+                    <div class="result-number">0.84</div>
+                    <p>Model Accuracy</p>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="result-card">
+                    <div class="result-number">0.84</div>
+                    <p>True Positive Rate</p>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="result-card">
+                    <div class="result-number">0.16</div>
+                    <p>False Positive Rate</p>
+                  </div>
+                </div>
+
+              </div>
+
+              <figure class="project-figure">
+
+                <img
+                  src="assets/img/crc/crc-model-performance.png"
+                  alt="Receiver operating characteristic curve and model performance">
+
+                <figcaption>
+                  Figure 6. Performance of the selected Logistic Regression model.
+                </figcaption>
+
+              </figure>
+
+              <h4>What Did the Model Learn?</h4>
+
+              <p>
+                Beyond the overall model performance, I also examined the
+                contribution of different variables to understand which
+                characteristics were more influential in the model's predictions.
+              </p>
+
+              <p>
+                The analysis highlighted several patterns:
+              </p>
+
+              <ul>
+                <li><strong>Ethnicity:</strong> Chinese clients showed a higher likelihood of being classified as high-risk by the model.</li>
+                <li><strong>Gender:</strong> Male clients showed a higher likelihood of being classified as high-risk.</li>
+                <li><strong>Location:</strong> Clients from urban areas and industrial-based states showed higher model-predicted risk.</li>
+                <li><strong>Other gastrointestinal complications:</strong> The model indicated a difference in predicted risk based on the presence of other gastrointestinal diagnoses.</li>
+                <li><strong>Socioeconomic class:</strong> M40 clients showed a lower model-predicted likelihood compared with the reference group used in the analysis.</li>
+                <li><strong>Age:</strong> Clients above 40 years old showed a higher model-predicted likelihood.</li>
+                <li><strong>BMI:</strong> Overweight and obese clients showed a higher model-predicted likelihood.</li>
+              </ul>
+
+              <!--<figure class="project-figure">
+
+                <img
+                  src="assets/img/projects/crc-feature-importance.png"
+                  alt="Important variables influencing the machine learning model">
+
+                <figcaption>
+                  Figure 5. Variables highlighted by the selected model.
+                </figcaption>
+
+              </figure>-->
+
+              <div class="project-note">
+                <p>
+                  These findings represent associations identified in the
+                  historical insurance claims data and the model. They should
+                  not be interpreted as causal relationships or clinically
+                  validated risk factors.
+                </p>
+              </div>
+
+            </section>
+
+
+            <!-- ===== Screening Programme ===== -->
+
+            <section id="screening" class="project-section">
+
+              <h2>From Prediction to Early Screening</h2>
+
+              <p>
+                This was probably the most interesting part of the project for me.
+                Developing a predictive model is one thing, but thinking about how
+                its output could be used in a practical setting is another.
+              </p>
+
+              <p>
+                Based on the model findings, I proposed a colorectal cancer
+                screening programme for eligible Allianz clients. The idea was
+                to use the model as an initial risk-identification tool and
+                encourage suitable clients to undergo further screening.
+              </p>
+
+              <h4>Who Would Be Eligible?</h4>
+
+              <p>
+                The proposed programme focused on clients who met the following
+                criteria:
+              </p>
+
+              <ul>
+                <li>Above 45 years old.</li>
+                <li>Insured under at least one Allianz Life Insurance Malaysia medical insurance plan for at least two years.</li>
+                <li>Without a previous colorectal cancer claim.</li>
+                <li>Without a colonoscopy screening within the previous 24 months.</li>
+              </ul>
+
+              <h4>How Would the Screening Process Work?</h4>
+
+              <p>
+                Eligible clients would first be assessed by the machine learning
+                model and classified into two groups: "Risky" and "Not Risky".
+                Clients identified as potentially high-risk would then be
+                encouraged to participate in the proposed screening process.
+              </p>
+
+              <p>
+                The proposed programme included an immunochemical faecal occult
+                blood test (iFOBT) kit as an initial screening step. Clients
+                with a positive iFOBT result would be referred for a colonoscopy
+                examination, while those with a negative result would be
+                encouraged to undergo the next screening annually.
+              </p>
+
+              <figure class="project-figure">
+
+                <img
+                  src="assets/img/crc/crc-screening-programme.png"
+                  alt="Proposed colorectal cancer screening programme workflow">
+
+                <figcaption>
+                  Figure 7. Proposed workflow for the Allianz colorectal
+                  cancer screening programme.
+                </figcaption>
+
+              </figure>
+
+              <p>
+                The proposed colonoscopy screening cost was approximately
+                RM300. The presentation also explored potential arrangements
+                for the iFOBT kit and screening costs as part of the programme.
+              </p>
+
+            </section>
+
+
+            <!-- ===== Implementation ===== -->
+
+            <section id="implementation" class="project-section">
+
+              <h2>Making It Accessible Through Existing Platforms</h2>
+
+              <p>
+                Another consideration was how to make the proposed programme
+                accessible without introducing unnecessary development costs.
+                Instead of building an entirely new application, I suggested
+                exploring the use of Allianz's existing digital platforms:
+                Allianz Vivy and Allianz MyHealth.
+              </p>
+
+              <p>
+                These applications could potentially be used to notify eligible
+                clients, provide information about the screening programme and
+                guide them through the process of claiming a screening voucher.
+              </p>
+
+              <p>
+                The platforms could also provide an opportunity to collect
+                additional information about clients' dietary intake and
+                lifestyle habits through simple questionnaires. This would
+                help explore whether additional information could be useful
+                for future risk assessment.
+              </p>
+
+              <p>
+                The overall idea was to make use of existing infrastructure,
+                improve accessibility and avoid the additional cost of
+                developing a separate application from scratch.
+              </p>
+
+              <figure class="project-figure">
+
+                <img
+                  src="assets/img/crc/crc-app-intergration.png"
+                  alt="Proposed integration of the screening programme with Allianz mobile applications">
+
+                <figcaption>
+                  Figure 8. Proposed integration with Allianz Vivy and
+                  Allianz MyHealth applications.
+                </figcaption>
+
+              </figure>
+
+              <h4>Potential Healthcare Partnerships</h4>
+
+              <p>
+                The project also explored potential collaborations with
+                existing healthcare initiatives and medical institutions.
+                One example was the Malaysian Cohort, which was conducting
+                iFOBT screening for its participants.
+              </p>
+
+              <p>
+                Another potential partner was UKM Medical Centre (UKMMC),
+                which was highlighted in the project presentation for its
+                Full Spectrum Endoscopy (FUSE) technology. The proposed
+                collaboration could help connect the client screening
+                process with further medical assessment.
+              </p>
+
+              <p>
+                These partnerships were explored as possible ways to connect
+                the predictive model with existing healthcare resources
+                rather than treating the model as a standalone solution.
+              </p>
+
+            </section>
+
+
+            <!-- ===== Conclusion ===== -->
+
+            <section id="conclusion" class="project-section">
+
+              <h2>Conclusion</h2>
+
+              <p>
+                This project was an interesting opportunity to explore how
+                machine learning could be applied beyond conventional
+                prediction tasks. By analysing Allianz Life Insurance
+                Malaysia's historical claims data from 2012 to 2021, I was
+                able to identify several patterns among colorectal cancer
+                clients and develop a Logistic Regression model to identify
+                potential high-risk clients.
+              </p>
+
+              <p>
+                The selected model achieved an AUC-ROC of 0.92, and its
+                predictions were used as the basis for proposing an early
+                colorectal cancer screening programme. The project also
+                considered how existing Allianz applications and potential
+                healthcare partnerships could support the proposed initiative.
+              </p>
+
+              <p>
+                Of course, there is still a considerable gap between a
+                promising predictive model and a reliable healthcare
+                screening solution. Further validation, clinical assessment
+                and careful consideration of the model's limitations would
+                be necessary before any real-world implementation.
+              </p>
+
+              <p>
+                Nevertheless, this project taught me something important:
+                data science does not always have to end with a model
+                performance score. Sometimes, the more interesting question
+                is what we can actually do with the information that the
+                model provides.
+              </p>
+
+              <p>
+                After all, a predictive model is only as valuable as the
+                problem it helps us solve.
+              </p>
+
+            </section>
+
+
+            <!-- ===== Project Resources ===== -->
+
+            <section id="resources" class="project-section">
+
+              <h2>Project Resources</h2>
+
+              <p>
+                This project was completed during my internship at Allianz
+                Life Insurance Malaysia between 10 March and 19 August 2022.
+                The work was carried out with guidance from Mrs. Ruth Kiw
+                and Mrs. Rebecca Ong Mei Huey.
+              </p>
+
+              <p>
+                The project presentation contains additional details about
+                the analysis, model comparisons and proposed screening
+                programme.
+              </p>
+
+              <!-- Replace the href with the actual presentation PDF path
+                   after adding the file to your website repository. -->
+
+              <a href="assets/documents/Colorectal_cancer_Allianz_project.pdf" 
+                 target="_blank"
+                 class="resource-link">
+
+                <i class="bi bi-file-earmark-pdf"></i> Project Presentation
+
+              </a>
+
+            </section>
+
+          </div>
+
+
+          <!-- ===== Sidebar ===== -->
+
+          <div class="col-lg-4">
+
+            <div class="project-info">
+
+              <h4>Project Information</h4>
+
+              <hr>
+
+              <h4>Category</h4>
+              <p>Insurance / Healthcare Analytics</p>
+
+              <h4>Project Type</h4>
+              <p>Internship</p>
+
+              <h4>Project Duration</h4>
+              <p>6 Months (10/3 - 19/8/2022)</p>
+
+              <h4>Data Provider</h4>
+              <p>Allianz Life Insurance Malaysia</p>
+
+              <h4>Tools & Techniques</h4>
+              <p>
+                Logistic Regression, Decision Tree, Random Forest,
+                XGBoost, Gradient Boosting, Random Under-Sampling, 
+                NearMiss, Random Over-Sampling and SMOTE
+              </p>
+
+            </div>
+
+
+            <!-- Key Highlights -->
+
+            <div class="project-info">
+
+              <h4>Key Highlights</h4>
+
+              <hr>
+
+              <div class="highlight-card mb-3">
+
+                <i class="bi bi-graph-up"></i>
+
+                <h4>Historical Claims Analysis</h4>
+
+                <p>
+                  Analysed colorectal cancer claims and settled amounts
+                  across a ten-year period, from 2012 to 2021.
+                </p>
+
+              </div>
+
+              <div class="highlight-card mb-3">
+
+                <i class="bi bi-cpu"></i>
+
+                <h4>25 Model Configurations</h4>
+
+                <p>
+                  Compared five classification algorithms across five
+                  different resampling configurations.
+                </p>
+
+              </div>
+
+              <div class="highlight-card mb-3">
+
+                <i class="bi bi-bullseye"></i>
+
+                <h4>AUC-ROC of 0.92</h4>
+
+                <p>
+                  Selected Logistic Regression without resampling,
+                  using a decision threshold of 0.0029.
+                </p>
+
+              </div>
+
+              <div class="highlight-card">
+
+                <i class="bi bi-heart-pulse"></i>
+
+                <h4>Proposed Screening Programme</h4>
+
+                <p>
+                  Translated the analytical findings into a proposed
+                  early colorectal cancer screening initiative.
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <!-- Sustainable Development Goals -->
+            <div class="project-info">
+
+             <h4>Related UN Sustainable Development Goals</h4>
+
+              <hr>
+
+              <div class="sdg-icons">
+                <a href="https://sdgs.un.org/goals/goal3" target="_blank"
+                   title="SDG 3: Good Health and Well-being">
+                 <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-03.jpg"
+                      alt="SDG 3: Good Health and Well-being">
+                </a>
+
+                <a href="https://sdgs.un.org/goals/goal9" target="_blank"
+                   title="SDG 9: Industry, Innovation and Infrastructure">
+                 <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-09.jpg"
+                      alt="SDG 9: Industry, Innovation and Infrastructure">
+                </a>
+
+                <a href="https://sdgs.un.org/goals/goal17" target="_blank"
+                   title="SDG 17: Partnerships for the Goals">
+                 <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-17.jpg"
+                      alt="SDG 17: Partnerships for the Goals">
+                </a>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ======= Footer ======= -->
+
+  <footer id="footer">
+
+    <div class="container">
+
+      <h3>Karthik Raja Selvan</h3>
+
+      <div class="social-links">
+
+        <a href="https://github.com/KarthikRaja-Selvan"
+           class="github"
+           target="_blank"
+           aria-label="GitHub">
+
+          <i class="bx bxl-github"></i>
+
+        </a>
+
+        <a href="https://www.linkedin.com/"
+           class="linkedin"
+           target="_blank"
+           aria-label="LinkedIn">
+
+          <i class="bx bxl-linkedin"></i>
+
+        </a>
+
+      </div>
+
+      <div class="copyright">
+        &copy; Copyright <strong>Karthik Raja Selvan</strong>.
+        All Rights Reserved
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- Back to Top -->
+
+  <a href="#"
+     class="back-to-top d-flex align-items-center justify-content-center">
+
+    <i class="bi bi-arrow-up-short"></i>
+
+  </a>
+
+
+  <!-- Vendor JS -->
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>
