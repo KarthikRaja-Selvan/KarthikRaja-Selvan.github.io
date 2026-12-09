@@ -1408,3 +1408,180 @@ section {
 #footer .credits {
   font-size: 13px;
 }
+
+/* ===== Compact Kaggle-inspired project cards ===== */
+
+.portfolio .portfolio-item {
+    display: flex;
+    align-items: stretch;
+}
+
+.portfolio .project-card {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #e6e8eb;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.portfolio .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.portfolio .project-card-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.portfolio .project-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.portfolio .project-card:hover .project-card-image img {
+    transform: scale(1.04);
+}
+
+.portfolio .project-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px;
+}
+
+.portfolio .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.portfolio .project-tags span {
+    font-size: 10px;
+    font-weight: 600;
+    color: #52606d;
+    background: #f1f3f5;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.portfolio .project-card h4 {
+    font-size: 16px;
+    line-height: 1.45;
+    font-weight: 650;
+    margin-bottom: 9px;
+    color: #263238;
+}
+
+.portfolio .project-card p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #6c757d;
+    margin-bottom: 16px;
+    text-align: justify;
+}
+
+.portfolio .project-link {
+    margin-top: auto;
+    font-size: 13px;
+    font-weight: 600;
+    color: #20a5a0;
+    text-decoration: none;
+}
+
+.portfolio .project-link:hover {
+    color: #147d79;
+}
+
+.portfolio .project-link i {
+    margin-left: 4px;
+}
+
+@media (max-width: 767px) {
+    .portfolio .project-card-body {
+        padding: 15px;
+    }
+}
+
+.portfolio .project-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: auto;
+}
+
+.portfolio .project-links .project-link {
+    margin-top: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.portfolio .project-links .project-link + .project-link {
+    border-left: 1px solid #d9dee3;
+    padding-left: 16px;
+}
+
+/* Project title hover effect */
+.portfolio .project-card h4 {
+    transition: color 0.25s ease;
+}
+
+.portfolio .project-card:hover h4 {
+    color: #ffc107;
+}
+
+/* Project card hover effects */
+/*
+.portfolio .project-card h4,
+.portfolio .project-card .project-link {
+    transition: color 0.25s ease;
+}
+
+.portfolio .project-card:hover h4,
+.portfolio .project-card:hover .project-link {
+    color: #ffc107;
+}
+*/
+
+/* Force consistent project card heights */
+.portfolio .portfolio-container .portfolio-item {
+    display: flex;
+    align-items: stretch;
+}
+
+.portfolio .portfolio-container .project-card {
+    width: 100%;
+    height: 450px; 
+    display: flex;
+    flex-direction: column;
+}
+
+.portfolio .portfolio-container .project-card-image {
+    flex: 0 0 180px;
+    height: 180px;
+}
+
+.portfolio .portfolio-container .project-card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.portfolio .portfolio-container .project-card-body p {
+    flex-grow: 1;
+}
+
+.portfolio .portfolio-container .project-links {
+    margin-top: auto;
+}
