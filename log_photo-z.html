@@ -1,0 +1,604 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Can Machine Learning Help Detect Colorectal Cancer Earlier? | Karthik Raja Selvan</title>
+  <meta name="description" content="A machine learning project using Allianz Life Insurance Malaysia claims data from 2012–2021 to identify clients at higher risk of colorectal cancer and propose an early screening programme.">
+  <meta name="keywords" content="Machine Learning, Colorectal Cancer, Healthcare Analytics, Allianz Malaysia, Logistic Regression, Data Science">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700|Raleway:300,400,500,600,700|Satisfy" rel="stylesheet">
+
+  <!-- Vendor CSS -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+
+  <!-- Laura Template CSS -->
+  <link href="assets/css/style.css" rel="stylesheet">
+
+  <style>
+
+    body {
+      font-family: "Open Sans", sans-serif;
+      color: #444;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Raleway", sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Project Header */
+
+    .project-header {
+      padding: 120px 0 60px;
+      background: #f7f7f7;
+      text-align: center;
+    }
+
+    .project-header h1 {
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0 auto 25px;
+      max-width: 1100px;
+      text-align: center;
+    }
+
+    .project-header p {
+      font-size: 17px;
+      line-height: 1.9;
+      color: #666;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .project-header h1 {
+        font-size: 34px;
+      }
+
+      .project-header p {
+        font-size: 15px;
+      }
+    }
+
+    .project-meta {
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .project-meta span {
+      margin-right: 20px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .project-cover {
+      width: 100%;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+
+    /* Main Content */
+
+    .project-content {
+      padding: 60px 0;
+    }
+
+    .project-section {
+      margin-bottom: 10px;
+      scroll-margin-top: 100px;
+    }
+
+    .project-section h2 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-top: 0;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #ffb727;
+      display: inline-block;
+    }
+
+    .project-section h4 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+
+    .project-section p {
+      line-height: 1.9;
+      color: #666;
+      font-size: 15px;
+    }
+
+    .project-section li {
+      color: #666;
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 8px;
+    }
+
+    /* Project Information */
+
+    .project-info {
+      background: #f8f8f8;
+      padding: 25px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+
+    .project-info h4 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .project-info p {
+      margin-bottom: 15px;
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* Highlight Cards */
+
+    .highlight-card {
+      background: #fff;
+      border: 1px solid #eee;
+      padding: 22px;
+      border-radius: 8px;
+      height: 100%;
+      transition: 0.3s;
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    }
+
+    .highlight-card i {
+      font-size: 30px;
+      color: #ffb727;
+      margin-bottom: 12px;
+    }
+
+    .highlight-card h4 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+
+    .highlight-card p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #666;
+      margin-bottom: 0;
+    }
+
+    /* Images and Figures */
+
+    .project-figure {
+      margin: 30px 0;
+      text-align: center;
+    }
+
+    .project-figure img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #eee;
+    }
+
+    .project-figure figcaption {
+      font-size: 13px;
+      color: #888;
+      margin-top: 12px;
+      font-style: italic;
+    }
+
+    /* Results */
+
+    .result-number {
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffb727;
+    }
+
+    .result-card {
+      background: #f8f8f8;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      height: 100%;
+      margin-bottom: 20px;
+    }
+
+    .result-card p {
+      font-size: 13px;
+      color: #777;
+      margin: 5px 0 0;
+    }
+
+    /* Resources */
+
+    .resource-link {
+      display: inline-block;
+      background: #ffb727;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 5px;
+      margin: 5px;
+      transition: 0.3s;
+    }
+
+    .resource-link:hover {
+      background: #e5a31e;
+      color: #fff;
+    }
+
+    /* Note */
+
+    .project-note {
+      background: #fff8e9;
+      border-left: 4px solid #ffb727;
+      padding: 18px 22px;
+      margin: 25px 0;
+      border-radius: 4px;
+    }
+
+    .project-note p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    /* Sustainable Development Goals */
+
+    .sdg-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    .sdg-icons a {
+      display: block;
+      width: 85px;
+      transition: transform 0.3s ease;
+    }
+
+    .sdg-icons a:hover {
+      transform: translateY(-5px);
+    }
+
+    .sdg-icons img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+
+    /* Back to Top */
+
+    .back-to-top {
+      position: fixed;
+      right: 15px;
+      bottom: 15px;
+      background: #ffb727;
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      z-index: 999;
+    }
+
+    @media (max-width: 768px) {
+      .project-header h1 {
+        font-size: 28px;
+      }
+
+      .project-section h2 {
+        font-size: 22px;
+      }
+    }
+
+    /* Research Log Timeline */
+
+    .project-log {
+      position: relative;
+      padding-left: 30px;
+      margin-top: 10px;
+    }
+
+    .project-log::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: #ffe0a3;
+    }
+
+    .project-log-entry {
+      position: relative;
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+    }
+
+    .project-log-entry::before {
+      content: "";
+      position: absolute;
+      left: -29px;
+      top: 27px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ffb727;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px #ffb727;
+    }
+
+    .project-log-date {
+      color: #999;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .project-log-entry h3 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .project-log-entry p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 0;
+    }
+
+    .project-log-empty {
+      background: #fff8e9;
+      border-left: 4px solid #ffb727;
+      border-radius: 4px;
+      padding: 20px 22px;
+      color: #666;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 576px) {
+      .project-log-entry {
+        padding: 18px;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <main id="main">
+
+    <!-- ======= Project Header ======= -->
+
+    <section class="project-header">
+
+      <div class="container">
+
+        <div class="row">
+
+          <div class="col-lg-12 text-center">
+
+            <h1>How Do Different Parameters Affect Photo-z Estimation?</h1>
+
+            <!--<div class="project-meta">
+              <span><i class="bi bi-calendar"></i> March – August 2022</span>
+              <span><i class="bi bi-folder"></i> Healthcare Analytics / Machine Learning</span>
+              <span><i class="bi bi-building"></i> Allianz Life Insurance Malaysia</span>
+            </div>-->
+
+            <p>
+              What if we be more choosy on what parameters that can actually improve the prediction? In this project, 
+              I explored how different broadband photometry & morphological parameters actually contributed in ML model 
+              to produce accurate redshift estimation. 
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ======= Project Content ======= -->
+
+    <section class="project-content">
+
+      <div class="container">
+
+        <div class="row">
+
+          <!-- Main Content: Project Log -->
+
+          <div class="col-lg-8">
+
+            <div id="log-view" class="project-view-panel" role="tabpanel">
+
+              <section class="project-section">
+
+                <h2>Project Log</h2>
+
+                <!--<p>
+                  A chronological record of the work carried out during this project.
+                  Use this space to document the progress, decisions, challenges and
+                  lessons learned as the project develops.
+                </p>-->
+
+                <div class="project-log">
+
+                  <!-- Latest Entry -->
+
+                  <article class="project-log-entry">
+
+                    <div class="project-log-date">15 December 2026</div>
+
+                    <h3>Model Evaluation</h3>
+
+                    <p>
+                      Reviewed the model evaluation results and compared the performance
+                      of different classification methods.
+                    </p>
+
+                  </article>
+
+                  <!-- Previous Entry -->
+
+                  <article class="project-log-entry">
+
+                    <div class="project-log-date">11 December 2026</div>
+
+                    <h3>Revisiting the Analysis</h3>
+
+                    <p>
+                      Started revisiting the original project and reviewing
+                      the analysis workflow.
+                    </p>
+
+                  </article>
+
+                  <!--
+                    TEMPLATE FOR A NEW LOG ENTRY
+
+                    Copy this block for each update and replace the placeholder text.
+
+                    <article class="project-log-entry">
+                      <div class="project-log-date">DD Month YYYY</div>
+                      <h3>Entry title</h3>
+                      <p>
+                        Describe the work completed, the decisions made, the challenges
+                        encountered, or the next steps.
+                      </p>
+                    </article>
+                  -->
+
+                </div>
+
+              </section>
+
+            </div>
+
+          </div>
+
+          <!-- ===== Sidebar ===== -->
+
+          <div class="col-lg-4">
+
+            <!-- Project Information -->
+
+            <div class="project-info">
+
+              <h4>Project Information</h4>
+
+              <hr>
+
+              <h4>Category</h4>
+              <p>Astroinformatics & Astrostatistics / Cosmology</p>
+
+              <h4>Project Type</h4>
+              <p>Research</p>
+
+              <h4>Project Duration</h4>
+              <p>N/A</p>
+
+              <h4>Data Provider</h4>
+              <p>Sloan Digital Sky Survey (SDSS)</p>
+
+              <h4>Tools & Techniques</h4>
+
+              <p>
+                Random Forest Regressor, Gaussian Mixture Models (GMMs), PCA
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ======= Footer ======= -->
+
+  <footer id="footer">
+
+    <div class="container">
+
+      <h3>Karthik Raja Selvan</h3>
+
+      <div class="social-links">
+
+        <!--<a href="#" class="medium"><i class="bi bi-medium"></i></a>-->
+        <a href="https://github.com/KarthikRaja-Selvan" class="github"><i class="bi bi-github"></i></a>
+        <!--<a href="#" class="instagram"><i class="bi bi-instagram"></i></a>-->
+        <!--<a href="#" class="whatsapp_channel"><i class="bi bi-whatsapp"></i></a>-->
+        <a href="mailto:karthikraja@student.usm.my" class="gmail"><i class="bi bi-envelope-at"></i></a>
+        <a href="https://www.linkedin.com/in/karthikrajaselvan/" class="linkedin"><i class="bi bi-linkedin"></i></a>
+
+      </div>
+
+      <div class="copyright">
+        &copy; Copyright <strong>Karthik Raja Selvan</strong>.
+        All Rights Reserved
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- Back to Top -->
+
+  <a href="#"
+     class="back-to-top d-flex align-items-center justify-content-center"
+     aria-label="Back to top">
+
+    <i class="bi bi-arrow-up-short"></i>
+
+  </a>
+
+  <!-- Vendor JS -->
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>
